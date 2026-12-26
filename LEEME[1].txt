@@ -1,0 +1,11 @@
+ANDY AI STUDIO — paquete web instalable (PWA)
+
+Contenido:
+- index.html: interfaz de la aplicación.
+- manifest.webmanifest: nombre e instalación.
+- service-worker.js: caché básica para volver a abrir la interfaz.
+- icon.svg: icono.
+
+IMPORTANTE:
+Esta versión sigue siendo una maqueta de interfaz. Todavía no genera vídeos ni produce voces.
+Para instalarla como aplicación en móvil debe publicarse en un alojamiento HTTPS. Abrir el HTML localmente no permite instalar la PWA.
