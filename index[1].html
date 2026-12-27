@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>Andy AI STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#191b23;--panel2:#20232d;--line:#303440;--muted:#a3a8b7;--text:#f4f5f8;--gold:#d8b46a;--accent:#a88bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#343047 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#14151c;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#d9b66d,#8c6bc9);display:grid;place-items:center;color:#15131a;font-weight:900;font-size:19px}.brand strong{display:block;letter-spacing:1.2px;font-size:14px}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
+.nav-label{color:#777e90;text-transform:uppercase;font-size:10px;letter-spacing:1.7px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c5c8d2;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#282633;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.ico{width:20px;text-align:center;color:var(--gold)}
+.private{margin-top:auto;border:1px solid var(--line);background:#1b1d25;border-radius:13px;padding:14px;color:var(--muted);font-size:12px}.private b{color:#e8d4a9;display:block;margin-bottom:4px}
+main{padding:30px clamp(18px,4vw,54px) 50px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,38px);margin:5px 0 0;letter-spacing:-1px}.profile{border:1px solid var(--line);background:#1a1c24;border-radius:30px;padding:8px 13px;color:#c9cbd4;font-size:12px}
+.welcome{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.welcome h2{font-size:23px;margin:0 0 5px}.welcome p{color:var(--muted);margin:0}.tag{border:1px solid #62553b;color:#e5ca8e;border-radius:30px;padding:6px 11px;font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#1d2029,#181a22);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}.hero{grid-column:span 8;min-height:260px;position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(18,18,26,.98) 0%,rgba(22,20,30,.9) 54%,rgba(22,20,30,.25)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80') center/cover}.hero:after{content:"";position:absolute;right:-60px;bottom:-130px;width:360px;height:360px;border:1px solid #d8b46a55;border-radius:50%;box-shadow:0 0 0 35px #d8b46a0c,0 0 0 70px #d8b46a08}.hero-content{position:relative;z-index:1;max-width:520px}.hero h2{font-size:clamp(25px,3vw,39px);line-height:1.1;margin:13px 0}.hero p{color:#c4c4cf;max-width:440px}.primary{border:0;background:linear-gradient(110deg,#e1c27e,#b38a4d);color:#17151a;font-weight:750;border-radius:10px;padding:11px 16px;margin-top:12px}.primary:hover{filter:brightness(1.08)}.stats{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between}.stats h3{margin:0;font-size:15px}.statnum{font-size:35px;font-weight:750;margin:12px 0 0}.muted{color:var(--muted);font-size:13px}.section-title{grid-column:1/-1;margin:13px 0 -5px;display:flex;justify-content:space-between;align-items:center}.section-title h3{font-size:16px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.tool{grid-column:span 3;min-height:154px;transition:.18s}.tool:hover{transform:translateY(-2px);border-color:#6b5b43}.tool .symbol{font-size:24px;margin-bottom:13px}.tool h4{margin:0 0 5px;font-size:15px}.tool p{margin:0;color:var(--muted);font-size:12px}.tool button{margin-top:13px;border:0;background:transparent;color:#e4c782;padding:0;font-size:12px}
+.panel{grid-column:span 12;display:none}.panel.active{display:block}.home-grid{display:contents}.panel h2{margin:0 0 6px}.panel-intro{color:var(--muted);margin:0 0 20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c7c9d2}.field textarea,.field input,.field select{width:100%;background:#11131a;border:1px solid #3a3e4b;color:#fff;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:120px;resize:vertical}.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--gold)}.upload{border:1px dashed #555b6b;background:#141720;border-radius:12px;padding:24px;text-align:center;color:var(--muted)}.notice{margin-top:16px;padding:12px 14px;border:1px solid #665638;border-radius:10px;color:#e4d3a9;background:#2b261d;font-size:12px}.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed #424654;border-radius:13px}
+footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 4px}.nav-label,.private{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.hero{grid-column:span 12}.stats{grid-column:span 12;min-height:130px}.tool{grid-column:span 6}main{padding-top:22px}}
+@media(max-width:520px){.top{align-items:flex-start}.profile{font-size:10px}.welcome{align-items:flex-start;flex-direction:column}.tool{grid-column:span 12}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:17px}.card{padding:17px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">AI</div><div><strong>AI STUDIO</strong><small>CREATIVE LAB</small></div></div>
+ <div><div class="nav-label">Espacio de trabajo</div><nav class="nav">
+  <button class="active" data-page="inicio"><span class="ico">⌂</span>Inicio</button>
+  <button data-page="texto"><span class="ico">✦</span>Texto a vídeo</button>
+  <button data-page="imagen"><span class="ico">▧</span>Imagen a vídeo</button>
+  <button data-page="cine"><span class="ico">▣</span>Estudio cinematográfico</button>
+  <button data-page="audio"><span class="ico">♫</span>Voces y sonido</button>
+  <button data-page="biblioteca"><span class="ico">▤</span>Mis creaciones</button>
+ </nav></div>
+ <div class="private"><b>◈ Espacio personal</b>Esta primera versión es una maqueta local. Tus archivos no se envían a ningún servicio.</div>
+</aside>
+<main>
+ <div class="top"><div><div class="eyebrow">Tu espacio creativo</div><h1>Andy AI STUDIO</h1></div><div class="profile">● MODO PERSONAL</div></div>
+ <section id="inicio" class="panel active">
+  <div class="welcome"><div><h2>Bienvenido a tu estudio</h2><p>Convierte tus ideas e imágenes en historias en movimiento.</p></div><div class="tag">VERSIÓN INICIAL · GRATUITA</div></div>
+  <div class="grid">
+   <div class="card hero"><div class="hero-content"><div class="eyebrow">Imagina · Crea · Comparte</div><h2>Las historias empiezan<br>con una idea.</h2><p>Prepara escenas, anima fotografías y organiza tus proyectos audiovisuales desde un único lugar.</p><button class="primary" onclick="showPage('texto')">＋ Crear un vídeo</button></div></div>
+   <div class="card stats"><div><h3>Tu biblioteca</h3><div class="statnum" id="projectCount">0</div><div class="muted">proyectos guardados en esta sesión</div></div><div class="muted">Tus creaciones aparecerán aquí cuando conectemos el motor de vídeo.</div></div>
+   <div class="section-title"><h3>Herramientas creativas</h3><span>Selecciona para empezar</span></div>
+   <div class="card tool"><div class="symbol">✦</div><h4>Texto a vídeo</h4><p>Describe una escena y prepara tu prompt.</p><button onclick="showPage('texto')">Abrir herramienta →</button></div>
+   <div class="card tool"><div class="symbol">▧</div><h4>Imagen a vídeo</h4><p>Prepara una fotografía para animarla.</p><button onclick="showPage('imagen')">Abrir herramienta →</button></div>
+   <div class="card tool"><div class="symbol">▣</div><h4>Estudio cinematográfico</h4><p>Planifica escenas y secuencias.</p><button onclick="showPage('cine')">Abrir herramienta →</button></div>
+   <div class="card tool"><div class="symbol">♫</div><h4>Voces y sonido</h4><p>Organiza narraciones, música y efectos.</p><button onclick="showPage('audio')">Abrir herramienta →</button></div>
+  </div>
+ </section>
+ <section id="texto" class="panel card">
+  <div class="eyebrow">Generador · 01</div><h2>Texto a vídeo</h2><p class="panel-intro">Describe con detalle lo que quieres ver. Aquí prepararemos la escena antes de conectarla a un generador de IA.</p>
+  <div class="formgrid">
+   <div class="field full"><label>Describe tu escena</label><textarea id="prompt" placeholder="Ejemplo: Un plano cinematográfico de un templo egipcio al anochecer. La cámara avanza lentamente mientras se acerca una tormenta de arena..."></textarea></div>
+   <div class="field"><label>Duración deseada</label><select id="duration"><option>5 segundos</option><option>10 segundos</option><option>15 segundos</option><option>30 segundos</option></select></div>
+   <div class="field"><label>Formato</label><select id="format"><option>Horizontal · 16:9</option><option>Vertical · 9:16</option><option>Cuadrado · 1:1</option></select></div>
+   <div class="field"><label>Estilo visual</label><select><option>Cinematográfico realista</option><option>Documental</option><option>Animación</option><option>Fantasía</option><option>Terror y suspense</option></select></div>
+   <div class="field"><label>Movimiento de cámara</label><select><option>Travelling lento</option><option>Plano fijo</option><option>Acercamiento (zoom)</option><option>Seguimiento</option><option>Movimiento aéreo</option></select></div>
+  </div>
+  <button class="primary" onclick="preparePrompt()">Preparar escena</button><div id="promptResult" class="notice" hidden></div>
+  <div class="notice">La generación todavía no está conectada. En esta etapa puedes diseñar y preparar escenas sin consumir créditos.</div>
+ </section>
+ <section id="imagen" class="panel card">
+  <div class="eyebrow">Animación · 02</div><h2>Imagen a vídeo</h2><p class="panel-intro">Selecciona una imagen y describe cómo te gustaría darle vida.</p>
+  <div class="upload"><div style="font-size:30px">⇧</div><label for="photo" style="color:#e4c782;cursor:pointer">Seleccionar fotografía</label><input id="photo" type="file" accept="image/*" style="display:block;margin:12px auto;max-width:100%"><div id="photoName" class="muted">No se ha seleccionado ningún archivo.</div></div>
+  <div class="field" style="margin-top:16px"><label>Movimiento deseado</label><textarea placeholder="Ejemplo: El viento mueve suavemente el cabello y la ropa; la cámara se acerca despacio."></textarea></div>
+  <div class="notice">La fotografía se previsualiza en tu navegador. La animación con IA se añadirá en una siguiente etapa.</div>
+ </section>
+ <section id="cine" class="panel card">
+  <div class="eyebrow">Preproducción · 03</div><h2>Estudio cinematográfico</h2><p class="panel-intro">Organiza un cortometraje dividiéndolo en escenas.</p>
+  <div class="field"><label>Nombre del proyecto</label><input placeholder="Ejemplo: Pesadilla en Luxor — tráiler"></div>
+  <div class="field" style="margin-top:14px"><label>Idea general</label><textarea placeholder="Resume aquí la historia, el ambiente y los personajes."></textarea></div>
+  <div class="notice">Próximamente: storyboard, continuidad visual de personajes y montaje de clips.</div>
+ </section>
+ <section id="audio" class="panel card">
+  <div class="eyebrow">Sonido · 04</div><h2>Voces y sonido</h2><p class="panel-intro">Prepara el texto de una narración o los sonidos que acompañarán tu escena.</p>
+  <div class="field"><label>Texto para la voz</label><textarea placeholder="Escribe aquí la narración o el diálogo..."></textarea></div>
+  <div class="formgrid" style="margin-top:14px"><div class="field"><label>Tipo de voz</label><select><option>Voz femenina</option><option>Voz masculina</option><option>Voz neutra</option></select></div><div class="field"><label>Interpretación</label><select><option>Natural</option><option>Dramática</option><option>Susurrada</option><option>Desesperada</option></select></div></div>
+  <div class="notice">La síntesis de voz y la creación musical se conectarán más adelante.</div>
+ </section>
+ <section id="biblioteca" class="panel card">
+  <div class="eyebrow">Archivo personal · 05</div><h2>Mis creaciones</h2><p class="panel-intro">Aquí reuniremos tus vídeos, imágenes, audios y proyectos.</p>
+  <div class="empty">Todavía no hay creaciones guardadas.<br>Cuando conectemos la generación y el almacenamiento, aparecerán aquí.</div>
+ </section>
+ <footer>ANDY AI STUDIO · Espacio creativo personal · Prototipo inicial</footer>
+</main>
+</div>
+<script>
+function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function preparePrompt(){const p=document.getElementById('prompt').value.trim();const box=document.getElementById('promptResult');box.hidden=false;box.textContent=p?'Escena preparada · '+document.getElementById('duration').value+' · '+document.getElementById('format').value+'. La conexión con el motor de vídeo se realizará en una próxima etapa.':'Escribe primero una descripción para preparar tu escena.';}
+document.getElementById('photo').addEventListener('change',e=>{document.getElementById('photoName').textContent=e.target.files[0]?.name||'No se ha seleccionado ningún archivo.';});
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
