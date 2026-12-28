@@ -73,6 +73,7 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
 <img id="photoPreview" alt="Vista previa de la fotografía" hidden style="display:block;width:100%;max-height:420px;object-fit:contain;margin:16px auto 0;border-radius:12px"></div></div>
  <div class="field" style="margin-top:16px"><label>Movimiento deseado</label><textarea id="movementPrompt" placeholder="Describe el movimiento que quieres."></textarea></div>
 <button class="primary" id="generateVideo">Generar vídeo con IA</button>
+  <div id="turnstile-container"></div>
 <div id="videoResult" class="notice" hidden></div>
 <div class="notice">Selecciona una fotografía, describe el movimiento y genera tu vídeo con IA.</div>
  </section>
@@ -95,7 +96,21 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
  <footer>ANDY AI STUDIO · Espacio creativo personal · Prototipo inicial</footer>
 </main>
 </div>
-<script>
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHFkqUVpqYw59_Da";
+ const API_URL = "https://andy-ai-studio-api.garciaandy69.workers.dev";
+const turnstileScript = document.createElement("script");
+turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+turnstileScript.async = true;
+turnstileScript.defer = true;
+turnstileScript.onload = () => {
+  window.turnstile.render("#turnstile-container", {
+    sitekey: TURNSTILE_SITE_KEY,
+    callback: token => window.turnstileToken = token,
+    "expired-callback": () => window.turnstileToken = ""
+  });
+};
+document.head.appendChild(turnstileScript);
+
 function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function preparePrompt(){const p=document.getElementById('prompt').value.trim();const box=document.getElementById('promptResult');box.hidden=false;box.textContent=p?'Escena preparada · '+document.getElementById('duration').value+' · '+document.getElementById('format').value+'. La conexión con el motor de vídeo se realizará en una próxima etapa.':'Escribe primero una descripción para preparar tu escena.';}
@@ -108,7 +123,48 @@ document.getElementById('photo').addEventListener('change',e=>{
  preview.src=URL.createObjectURL(file);
  preview.hidden=false;
 });
+document.getElementById("generateVideo").addEventListener("click", async () => {
+  const button = document.getElementById("generateVideo");
+  const result = document.getElementById("videoResult");
+  const image = document.getElementById("photo").files[0];
+  const prompt = document.getElementById("movementPrompt").value.trim();
+  const token = window.turnstileToken;
 
+  if (!image || !prompt || !token) {
+    result.hidden = false;
+    result.textContent = "Selecciona una fotografía, escribe el movimiento y completa la verificación de seguridad.";
+    return;
+  }
+
+  button.disabled = true;
+  result.hidden = false;
+  result.textContent = "Enviando solicitud...";
+
+  try {
+    const data = new FormData();
+    data.append("image", image);
+    data.append("prompt", prompt);
+    data.append("turnstileToken", token);
+
+    const response = await fetch(API_URL + "/generate", {
+      method: "POST",
+      body: data
+    });
+
+    const answer = await response.json();
+
+    if (!response.ok || !answer.success) {
+      throw new Error(answer.error || "No se pudo iniciar la generación.");
+    }
+
+    result.textContent = "Solicitud aceptada. ID: " + answer.id +
+      ". Créditos utilizados: " + answer.credits_charged;
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
  <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
