@@ -173,8 +173,7 @@ for (let i = 0; i < 60; i++) {
   const statusData = await statusResponse.json();
 
   if (statusData.status === "complete") {
-    const videoUrl = statusData.download_url || statusData.url;
-
+    const videoUrl = statusData.downloads?.[0]?.url || statusData.download?.url;
     if (videoUrl) {
       result.innerHTML =
         "¡Tu vídeo está terminado!<br><a href=\"" +
