@@ -159,12 +159,46 @@ document.getElementById("generateVideo").addEventListener("click", async () => {
       throw new Error(answer.error || "No se pudo iniciar la generación.");
     }
 
-    result.textContent = "Solicitud aceptada. ID: " + answer.id +
-      ". Créditos utilizados: " + answer.credits_charged;
-  } catch (error) {
-    result.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
+    result.textContent = "Vídeo solicitado. Esperando resultado...";
+
+let videoReady = false;
+
+for (let i = 0; i < 60; i++) {
+  await new Promise(resolve => setTimeout(resolve, 5000));
+
+  const statusResponse = await fetch(
+    API_URL + "/status?id=" + encodeURIComponent(answer.id)
+  );
+
+  const statusData = await statusResponse.json();
+
+  if (statusData.status === "complete") {
+    const videoUrl = statusData.download_url || statusData.url;
+
+    if (videoUrl) {
+      result.innerHTML =
+        "¡Tu vídeo está terminado!<br><a href=\"" +
+        videoUrl +
+        "\" target=\"_blank\" rel=\"noopener\">Ver o descargar vídeo</a>";
+    } else {
+      result.textContent = "Vídeo terminado. ID: " + answer.id;
+    }
+
+    videoReady = true;
+    break;
+  }
+
+  if (statusData.status === "error") {
+    throw new Error("Magic Hour no pudo terminar el vídeo.");
+  }
+
+  result.textContent = "Generando vídeo... Estado: " +
+    (statusData.status || "procesando");
+}
+
+if (!videoReady) {
+  result.textContent = "La generación sigue en curso. Puedes consultar más tarde con el ID: " + answer.id;
+}
   }
 });
 </script>
