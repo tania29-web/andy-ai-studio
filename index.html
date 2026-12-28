@@ -69,7 +69,8 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
  </section>
  <section id="imagen" class="panel card">
   <div class="eyebrow">Animación · 02</div><h2>Imagen a vídeo</h2><p class="panel-intro">Selecciona una imagen y describe cómo te gustaría darle vida.</p>
-  <div class="upload"><div style="font-size:30px">⇧</div><label for="photo" style="color:#e4c782;cursor:pointer">Seleccionar fotografía</label><input id="photo" type="file" accept="image/*" style="display:block;margin:12px auto;max-width:100%"><div id="photoName" class="muted">No se ha seleccionado ningún archivo.</div></div>
+  <div class="upload"><div style="font-size:30px">⇧</div><label for="photo" style="color:#e4c782;cursor:pointer">Seleccionar fotografía</label><input id="photo" type="file" accept="image/*" style="display:block;margin:12px auto;max-width:100%"><div id="photoName" class="muted">No se ha seleccionado ningún archivo.</div>
+<img id="photoPreview" alt="Vista previa de la fotografía" hidden style="display:block;width:100%;max-height:420px;object-fit:contain;margin:16px auto 0;border-radius:12px"></div></div>
   <div class="field" style="margin-top:16px"><label>Movimiento deseado</label><textarea placeholder="Ejemplo: El viento mueve suavemente el cabello y la ropa; la cámara se acerca despacio."></textarea></div>
   <div class="notice">La fotografía se previsualiza en tu navegador. La animación con IA se añadirá en una siguiente etapa.</div>
  </section>
@@ -96,10 +97,18 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
 function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function preparePrompt(){const p=document.getElementById('prompt').value.trim();const box=document.getElementById('promptResult');box.hidden=false;box.textContent=p?'Escena preparada · '+document.getElementById('duration').value+' · '+document.getElementById('format').value+'. La conexión con el motor de vídeo se realizará en una próxima etapa.':'Escribe primero una descripción para preparar tu escena.';}
-document.getElementById('photo').addEventListener('change',e=>{document.getElementById('photoName').textContent=e.target.files[0]?.name||'No se ha seleccionado ningún archivo.';});
-</script>
+document.getElementById('photo').addEventListener('change',e=>{
+ const file=e.target.files[0];
+ const preview=document.getElementById('photoPreview');
+ document.getElementById('photoName').textContent=file?.name||'No se ha seleccionado ningún archivo.';
+ if(!file){preview.hidden=true;preview.removeAttribute('src');return;}
+ if(!file.type.startsWith('image/')){alert('Selecciona una imagen válida.');preview.hidden=true;return;}
+ preview.src=URL.createObjectURL(file);
+ preview.hidden=false;
+});
 
-<script>
+</script>
+ <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
 }
