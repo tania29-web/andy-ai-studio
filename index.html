@@ -213,38 +213,80 @@ if (!videoReady) {
   }
 });
 document.getElementById("loadVideos").addEventListener("click", async () => {
-  const history = document.getElementById("videoHistory");
-  const button = document.getElementById("loadVideos");
 
-  button.disabled = true;
-  history.textContent = "Consultando tus vídeos...";
+const history = document.getElementById("videoHistory");
+const button = document.getElementById("loadVideos");
 
-  try {
-    const response = await fetch(API_URL + "/videos");
-    const data = await response.json();
+button.disabled = true;
+history.textContent = "Consultando tus vídeos...";
 
-    if (!response.ok) {
-      throw new Error("No se pudo consultar el historial.");
-    }
+try {
+  const response = await fetch(API_URL + "/videos");
+  const data = await response.json();
 
-    if (!data.items || data.items.length === 0) {
-      history.textContent = "Todavía no hay vídeos guardados.";
-      return;
-    }
-
-    history.innerHTML = data.items.map(video =>
-      `<p><strong>${video.name}</strong><br>
-      Estado: ${video.status}<br>
-      Fecha: ${new Date(video.created_at).toLocaleString("es-ES")}<br>
-      ID: ${video.id}</p>`
-    ).join("<hr>");
-
-  } catch (error) {
-    history.textContent = "Error al consultar los vídeos: " + error.message;
-  } finally {
-    button.disabled = false;
+  if (!response.ok) {
+    throw new Error("No se pudo consultar el historial.");
   }
+
+  if (!data.items || data.items.length === 0) {
+    history.textContent = "Todavía no hay vídeos guardados.";
+    return;
+  }
+
+  history.innerHTML = "";
+
+  for (const video of data.items) {
+    const item = document.createElement("div");
+    item.style.marginBottom = "25px";
+
+    const title = document.createElement("h3");
+    title.textContent = video.name || "Mi vídeo";
+    item.appendChild(title);
+
+    const info = document.createElement("p");
+    info.textContent =
+      "Estado: " + video.status +
+      " · Fecha: " + new Date(video.created_at).toLocaleString("es-ES");
+    item.appendChild(info);
+
+    if (video.status === "complete") {
+      const player = document.createElement("video");
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.style.width = "100%";
+      player.style.maxWidth = "480px";
+      player.style.borderRadius = "12px";
+
+      const detailResponse = await fetch(
+        API_URL + "/video?id=" + encodeURIComponent(video.id)
+      );
+      const detail = await detailResponse.json();
+
+      const videoUrl = detail.downloads?.[0]?.url;
+
+      if (detailResponse.ok && videoUrl) {
+        player.src = videoUrl;
+        item.appendChild(player);
+      } else {
+        const warning = document.createElement("p");
+        warning.textContent = "No se ha podido cargar este vídeo.";
+        item.appendChild(warning);
+      }
+    }
+
+    history.appendChild(item);
+    history.appendChild(document.createElement("hr"));
+  }
+
+} catch (error) {
+  history.textContent = "Error al consultar los vídeos: " + error.message;
+} finally {
+  button.disabled = false;
+}
 });
+ 
+
 </script>
  
 
