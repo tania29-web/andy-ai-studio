@@ -74,7 +74,13 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
  <div class="field" style="margin-top:16px"><label>Movimiento deseado</label><textarea id="movementPrompt" placeholder="Describe el movimiento que quieres."></textarea></div>
 <div id="turnstile-container"></div>
   <button class="primary" id="generateVideo">Generar vídeo con IA</button>
-  
+<div class="panel" style="margin-top:20px">
+  <h2>Mis vídeos</h2>
+  <button class="primary" id="loadVideos">Consultar mis vídeos</button>
+  <div id="videoHistory" class="notice" style="margin-top:15px">
+    Pulsa para consultar tus vídeos anteriores.
+  </div>
+</div>  
 <div id="videoResult" class="notice" hidden></div>
 <div class="notice">Selecciona una fotografía, describe el movimiento y genera tu vídeo con IA.</div>
  </section>
@@ -201,6 +207,39 @@ if (!videoReady) {
 
   } catch (error) {
     result.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById("loadVideos").addEventListener("click", async () => {
+  const history = document.getElementById("videoHistory");
+  const button = document.getElementById("loadVideos");
+
+  button.disabled = true;
+  history.textContent = "Consultando tus vídeos...";
+
+  try {
+    const response = await fetch(API_URL + "/videos");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("No se pudo consultar el historial.");
+    }
+
+    if (!data.items || data.items.length === 0) {
+      history.textContent = "Todavía no hay vídeos guardados.";
+      return;
+    }
+
+    history.innerHTML = data.items.map(video =>
+      `<p><strong>${video.name}</strong><br>
+      Estado: ${video.status}<br>
+      Fecha: ${new Date(video.created_at).toLocaleString("es-ES")}<br>
+      ID: ${video.id}</p>`
+    ).join("<hr>");
+
+  } catch (error) {
+    history.textContent = "Error al consultar los vídeos: " + error.message;
   } finally {
     button.disabled = false;
   }
