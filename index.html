@@ -79,12 +79,163 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
 <div id="videoResult" class="notice" hidden></div>
 <div class="notice">Selecciona una fotografía, describe el movimiento y genera tu vídeo con IA.</div>
  </section>
- <section id="cine" class="panel card">
-  <div class="eyebrow">Preproducción · 03</div><h2>Estudio cinematográfico</h2><p class="panel-intro">Organiza un cortometraje dividiéndolo en escenas.</p>
-  <div class="field"><label>Nombre del proyecto</label><input placeholder="Ejemplo: Pesadilla en Luxor — tráiler"></div>
-  <div class="field" style="margin-top:14px"><label>Idea general</label><textarea placeholder="Resume aquí la historia, el ambiente y los personajes."></textarea></div>
-  <div class="notice">Próximamente: storyboard, continuidad visual de personajes y montaje de clips.</div>
- </section>
+<section id="cine" class="panel card">
+  <div class="eyebrow">Preproducción · 03</div>
+  <h2>Estudio cinematográfico</h2>
+  <p class="panel-intro">Construye tu cortometraje escena por escena.</p>
+
+  <div class="field">
+    <label>Nombre del proyecto</label>
+    <input id="cineProject" placeholder="Pesadilla en Luxor — tráiler">
+  </div>
+
+  <div class="field" style="margin-top:14px">
+    <label>Idea general del cortometraje</label>
+    <textarea id="cineIdea" placeholder="Describe la historia, el ambiente y los personajes."></textarea>
+  </div>
+
+  <hr>
+
+  <h3>Nueva escena</h3>
+
+  <div class="field">
+    <label>Título de la escena</label>
+    <input id="sceneTitle" placeholder="Ejemplo: La llegada al templo">
+  </div>
+
+  <div class="field" style="margin-top:12px">
+    <label>Descripción de la escena</label>
+    <textarea id="sceneDescription" placeholder="¿Qué sucede? ¿Quién aparece? ¿Qué vemos?"></textarea>
+  </div>
+
+  <div class="field" style="margin-top:12px">
+    <label>Movimiento de cámara</label>
+    <select id="sceneCamera">
+      <option>Travelling hacia delante</option>
+      <option>Travelling hacia atrás</option>
+      <option>Panorámica izquierda</option>
+      <option>Panorámica derecha</option>
+      <option>Acercamiento lento</option>
+      <option>Cámara fija</option>
+      <option>Plano aéreo</option>
+    </select>
+  </div>
+
+  <div class="field" style="margin-top:12px">
+    <label>Duración prevista</label>
+    <select id="sceneDuration">
+      <option value="3">3 segundos</option>
+      <option value="5">5 segundos</option>
+      <option value="10">10 segundos</option>
+      <option value="15">15 segundos</option>
+      <option value="30">30 segundos</option>
+    </select>
+  </div>
+
+  <button class="primary" id="addScene" style="margin-top:16px">
+    + Añadir escena
+  </button>
+
+  <hr>
+
+  <h3>Storyboard · Mis escenas</h3>
+  <div id="sceneList" class="notice">
+    Todavía no has añadido ninguna escena.
+  </div>
+</section>
+
+<script>
+(function(){
+  const list = document.getElementById("sceneList");
+  const add = document.getElementById("addScene");
+  if (!list || !add || add.dataset.ready) return;
+  add.dataset.ready = "1";
+
+  let scenes = [];
+
+  function render(){
+    list.innerHTML = "";
+
+    if (!scenes.length) {
+      list.textContent = "Todavía no has añadido ninguna escena.";
+      return;
+    }
+
+    scenes.forEach((scene, index) => {
+      const card = document.createElement("div");
+      card.style.cssText = "padding:14px;margin:12px 0;border:1px solid #444;border-radius:12px";
+
+      const title = document.createElement("h3");
+      title.textContent = (index + 1) + ". " + scene.title;
+      card.appendChild(title);
+
+      const description = document.createElement("p");
+      description.textContent = scene.description;
+      card.appendChild(description);
+
+      const details = document.createElement("p");
+      details.textContent = "Cámara: " + scene.camera + " · Duración prevista: " + scene.duration + " segundos";
+      card.appendChild(details);
+
+      const controls = document.createElement("div");
+      controls.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+
+      function control(text, action){
+        const button = document.createElement("button");
+        button.className = "primary";
+        button.textContent = text;
+        button.type = "button";
+        button.style.padding = "8px 12px";
+        button.addEventListener("click", action);
+        controls.appendChild(button);
+      }
+
+      control("↑ Subir", () => {
+        if(index > 0){
+          [scenes[index-1], scenes[index]] = [scenes[index], scenes[index-1]];
+          render();
+        }
+      });
+
+      control("↓ Bajar", () => {
+        if(index < scenes.length - 1){
+          [scenes[index+1], scenes[index]] = [scenes[index], scenes[index+1]];
+          render();
+        }
+      });
+
+      control("Eliminar", () => {
+        scenes.splice(index, 1);
+        render();
+      });
+
+      card.appendChild(controls);
+      list.appendChild(card);
+    });
+  }
+
+  add.addEventListener("click", () => {
+    const title = document.getElementById("sceneTitle").value.trim();
+    const description = document.getElementById("sceneDescription").value.trim();
+
+    if(!title || !description){
+      alert("Escribe el título y la descripción de la escena.");
+      return;
+    }
+
+    scenes.push({
+      title,
+      description,
+      camera: document.getElementById("sceneCamera").value,
+      duration: document.getElementById("sceneDuration").value
+    });
+
+    document.getElementById("sceneTitle").value = "";
+    document.getElementById("sceneDescription").value = "";
+    render();
+  });
+})();
+</script>
  <section id="audio" class="panel card">
   <div class="eyebrow">Sonido · 04</div><h2>Voces y sonido</h2><p class="panel-intro">Prepara el texto de una narración o los sonidos que acompañarán tu escena.</p>
   <div class="field"><label>Texto para la voz</label><textarea placeholder="Escribe aquí la narración o el diálogo..."></textarea></div>
