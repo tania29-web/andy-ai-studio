@@ -227,17 +227,21 @@ footer{color:#737989;font-size:11px;margin-top:28px;text-align:center}
       return;
     }
 
-    scenes.push({
-      title,
-      description,
-      camera: document.getElementById("sceneCamera").value,
-      duration: document.getElementById("sceneDuration").value
-    });
+    const image = document.querySelector(".sceneImage").files[0];
+
+scenes.push({
+  title,
+  description,
+  camera: document.getElementById("sceneCamera").value,
+  duration: document.getElementById("sceneDuration").value,
+  image
+});
 
     document.getElementById("sceneTitle").value = "";
     document.getElementById("sceneDescription").value = "";
     render();
   });
+ document.querySelector(".sceneImage").value = "";
 })();
 </script>
  <section id="audio" class="panel card">
